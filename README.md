@@ -5,7 +5,7 @@ Manifest repository, build guide, platform patches, OTA hub, and device-specific
 **Release:** [v4.3-20261224-gapps](https://github.com/sksalapur/infinity_camellia/releases/tag/v4.3-20261224-gapps) *(draft pending external mirror for the `2.15 GB` GApps zip — exceeds GitHub's `2 GiB` per-file cap by `5.95 MiB`)* · **Kernel Release:** [flux-6.6-v1.1](https://github.com/sksalapur/kernel_xiaomi_mt6833/releases/tag/flux-6.6-v1.1)  
 **Build:** `Project_Infinity-X-4.3-camellia-24.12.2026-GAPPS-UNOFFICIAL`  
 **Build date:** 24 December 2026 · **Build ID:** `CP2A.260605.016`  
-**Kernel:** **`FLUX v1.1` `6.6.30-Flux-v1.1-gfb59084c4438`** *(optional root zip: `6.6.30-Flux-KSU-v1.1-gfb59084c4438-dirty`)*
+**Kernel:** **`FLUX v1.2` `6.6.30-Flux-v1.2`** *(SD card CD polarity fix + upstream DT/platform polish; `v1.1` notes updated below when `v1.2` zips ship)*
 
 > [!NOTE]
 > **Initial `v4.3` GApps Release Highlights:** Built-in **OTA updates** (**Settings → System → Updates**, separate `gapps/` and `vanilla/` feeds), smoother **`0.5x` animations** by default (displays accurately as `.5x` in Developer Options), **fixed `0–255` auto-brightness curve** (no longer pinned to `100%` above `8 lux`), **native Charging Control UI** (`LineageSDKOverlayCamellia`), fixed About Phone device props (`ro.infinity.{codename,soc,camera,fingerprint}`), and clean SELinux (`0` `hal_fingerprint_default` and `0` `system_suspend` AVCs). Powered by the frozen **`FLUX 6.6 v1.1`** kernel.
@@ -106,6 +106,8 @@ Only `M2103K19I` has been tested on Project Infinity X 4.3.
 | `packages/apps/FMRadio` | [`patches/packages_apps_FMRadio/`](patches/packages_apps_FMRadio/) | Fix LP64 `RDSData_Struct` size mismatch |
 | `packages/modules/Bluetooth` | [`patches/packages_modules_Bluetooth/`](patches/packages_modules_Bluetooth/) | MTK sniff-subrating guard, A2DP reconnect, stray HCI event filter (3 patches) |
 | `packages/modules/Wifi` | [`patches/packages_modules_Wifi/`](patches/packages_modules_Wifi/) | MTK `configureChip` quirk, country-code fallback, SoftAP/STA channel sharing (3 patches) |
+| `external/wpa_supplicant_8` | [`patches/external_wpa_supplicant_8/`](patches/external_wpa_supplicant_8/) | Refresh stale cached channel list after vendor country-code update (5 GHz DFS ch100 fix) |
+| `vendor/apn` | [`patches/vendor_apn/`](patches/vendor_apn/) | Drop dead WAP proxy `10.1.89.130:8000` (`default,supl`) |
 
 > **Private proprietary repositories:** `vendor/xiaomi/camellia` ([proprietary_vendor_xiaomi_camellia](https://github.com/sksalapur/proprietary_vendor_xiaomi_camellia)) and `vendor/xiaomi/miuicamera-camellia` ([proprietary_vendor_xiaomi_miuicamera-camellia](https://github.com/sksalapur/proprietary_vendor_xiaomi_miuicamera-camellia)) remain private. Their two entries are commented out in `local_manifests/camellia.xml`. Public builders must extract the required blobs from stock MIUI 14 Android 13 (`V14.0.x` / `V14.0.6.0`) firmware for the target SKU using `extract-files.py`.
 
@@ -131,7 +133,7 @@ Only `M2103K19I` has been tested on Project Infinity X 4.3.
 4. **Apply the 10 platform patches (from `infinity_camellia/patches/`):**
    ```bash
    git clone --depth=1 -b infinity-17 https://github.com/sksalapur/infinity_camellia.git /tmp/infinity_camellia
-   for repo in bootable/recovery frameworks/av hardware/interfaces packages/apps/FMRadio packages/modules/Bluetooth packages/modules/Wifi; do
+   for repo in bootable/recovery frameworks/av hardware/interfaces packages/apps/FMRadio packages/modules/Bluetooth packages/modules/Wifi external/wpa_supplicant_8 vendor/apn; do
      name="${repo//\//_}"
      git -C "$repo" am /tmp/infinity_camellia/patches/"$name"/*.patch
    done
