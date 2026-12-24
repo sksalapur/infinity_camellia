@@ -1,0 +1,45 @@
+From 666ac2d29dd5410545a1560495932da3eeabc030 Mon Sep 17 00:00:00 2001
+From: sksalapur <sksalapur@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 11:23:57 +0530
+Subject: [PATCH 2/3] camellia: apply
+ bluetooth_a2dp_reconnect_after_profile_drop (from
+ cristidclxvi/android_device_xiaomi_camellia lineage-24.0)
+
+---
+ .../bluetooth/btservice/PhonePolicy.java      | 20 ++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
+
+diff --git a/android/app/src/com/android/bluetooth/btservice/PhonePolicy.java b/android/app/src/com/android/bluetooth/btservice/PhonePolicy.java
+index b653cdd..216b686 100644
+--- a/android/app/src/com/android/bluetooth/btservice/PhonePolicy.java
++++ b/android/app/src/com/android/bluetooth/btservice/PhonePolicy.java
+@@ -618,7 +618,25 @@ public class PhonePolicy implements AdapterService.BluetoothStateCallback {
+                     mStorage.onDeviceDisconnected(device, profile);
+                 }
+             }
+-            handleAllProfilesDisconnected(device);
++            // A single profile can drop while the ACL and the other profiles stay up: a
++            // multipoint headset sends AVDTP ABORT on A2DP when it hands audio to its other
++            // source, and leaves HFP connected. Without this, nothing ever reconnects A2DP,
++            // because connectOtherProfile() is otherwise only reached from a STATE_CONNECTED
++            // transition and no profile transitions again.
++            //
++            // Only an established A2DP or HFP link that drops re-arms the retry. Those two
++            // are the profiles processConnectOtherProfiles() bounds with mA2dpRetrySet and
++            // mHeadsetRetrySet; every other profile it retries unconditionally, so reacting
++            // to any DISCONNECTED, including a failed CONNECTING attempt, would let one
++            // profile that keeps failing (LE Audio, HID, PAN...) retry every
++            // CONNECT_OTHER_PROFILES_TIMEOUT for as long as HFP stays up.
++            boolean allDisconnected = handleAllProfilesDisconnected(device);
++            if (!allDisconnected
++                    && prevState == STATE_CONNECTED
++                    && (profile == BluetoothProfile.A2DP
++                            || profile == BluetoothProfile.HEADSET)) {
++                connectOtherProfile(device);
++            }
+         }
+     }
+ 
+-- 
+2.43.0
+

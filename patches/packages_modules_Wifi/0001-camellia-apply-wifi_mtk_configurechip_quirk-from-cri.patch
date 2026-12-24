@@ -1,0 +1,36 @@
+From 7afc541a4bcec19ad23fe7b33665b2ab5a62157a Mon Sep 17 00:00:00 2001
+From: sksalapur <sksalapur@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 11:23:57 +0530
+Subject: [PATCH 1/3] camellia: apply wifi_mtk_configurechip_quirk (from
+ cristidclxvi/android_device_xiaomi_camellia lineage-24.0)
+
+---
+ .../com/android/server/wifi/HalDeviceManager.java    | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/service/java/com/android/server/wifi/HalDeviceManager.java b/service/java/com/android/server/wifi/HalDeviceManager.java
+index 285b5b8..d07c741 100644
+--- a/service/java/com/android/server/wifi/HalDeviceManager.java
++++ b/service/java/com/android/server/wifi/HalDeviceManager.java
+@@ -2582,8 +2582,16 @@ public class HalDeviceManager {
+                     }
+                 }
+                 if (!configureChipSuccess) {
+-                    Log.e(TAG, "executeChipReconfiguration: configureChip error");
+-                    return null;
++                    // MediaTek MT6833: the vendor HAL performs the chip configuration
++                    // correctly (interface handles for wlan0/wlan1/p2p0 are created
++                    // immediately afterwards and are usable) but still reports failure,
++                    // because Android 16's AIDL chip queries it does not implement return
++                    // empty (chipCapabilities={}, radioCombinations=null). Aborting here
++                    // tore down the whole stack and made WiFi impossible to enable.
++                    // Log and continue; if the chip genuinely is not configured the
++                    // subsequent createIface call fails and we return null there anyway.
++                    Log.w(TAG, "executeChipReconfiguration: configureChip reported failure,"
++                            + " continuing (vendor HAL quirk)");
+                 }
+             } else {
+                 // remove all interfaces on the delete list
+-- 
+2.43.0
+

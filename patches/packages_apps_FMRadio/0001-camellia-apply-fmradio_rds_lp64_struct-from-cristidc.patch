@@ -1,0 +1,35 @@
+From ffc713a96e0f404c7b9159f2022b06ee764210b4 Mon Sep 17 00:00:00 2001
+From: sksalapur <sksalapur@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 11:23:56 +0530
+Subject: [PATCH 1/1] camellia: apply fmradio_rds_lp64_struct (from
+ cristidclxvi/android_device_xiaomi_camellia lineage-24.0)
+
+---
+ jni/fmr/fm.h | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/jni/fmr/fm.h b/jni/fmr/fm.h
+index af1d7cd..714a992 100644
+--- a/jni/fmr/fm.h
++++ b/jni/fmr/fm.h
+@@ -285,13 +285,13 @@ typedef struct {
+ struct rds_raw_data {
+     int dirty; // indicate if the data changed or not
+     int len; // the data len form chip
+-    uint8_t data[146];
++    uint8_t data[148];
+ };
+ 
+ struct rds_group_cnt {
+-    unsigned long total;
+-    unsigned long groupA[16]; // RDS groupA counter
+-    unsigned long groupB[16]; // RDS groupB counter
++    uint32_t total;
++    uint32_t groupA[16]; // RDS groupA counter
++    uint32_t groupB[16]; // RDS groupB counter
+ };
+ 
+ enum rds_group_cnt_opcode {
+-- 
+2.43.0
+

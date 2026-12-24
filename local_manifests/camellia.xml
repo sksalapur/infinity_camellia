@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="sksalapur" fetch="https://github.com/sksalapur" />
+  <remote name="gh-camellia" fetch="https://github.com" />
+
+  <!-- Device, Camera, Kernel, Connectivity Modules & IMS -->
+  <project path="device/xiaomi/camellia" name="android_device_xiaomi_camellia" remote="sksalapur" revision="infinity-17" />
+  <project path="device/xiaomi/miuicamera-camellia" name="android_device_xiaomi_miuicamera-camellia" remote="sksalapur" revision="voltage-17" />
+  <project path="kernel/xiaomi/camellia" name="android_kernel_xiaomi_camellia" remote="sksalapur" revision="voltage-17" />
+  <project path="kernel/xiaomi/vendor" name="android_kernel_modules_xiaomi_camellia" remote="sksalapur" revision="voltage-17" />
+  <project path="vendor/mediatek/ims" name="android_vendor_mediatek_ims" remote="sksalapur" revision="voltage-17" />
+
+  <!-- Private proprietary repos: builders with access may uncomment these entries.
+       Public builders must leave them commented out and extract the required blobs
+       from stock MIUI 14 firmware instead. -->
+  <!-- <project path="vendor/xiaomi/camellia" name="proprietary_vendor_xiaomi_camellia" remote="sksalapur" revision="voltage-17" /> -->
+  <!-- <project path="vendor/xiaomi/miuicamera-camellia" name="proprietary_vendor_xiaomi_miuicamera-camellia" remote="sksalapur" revision="voltage-17" /> -->
+
+  <!-- MediaTek & Xiaomi Common Trees (unmodified upstream lineage-24.0) -->
+  <project path="device/mediatek/sepolicy_vndr" name="LineageOS/android_device_mediatek_sepolicy_vndr" remote="gh-camellia" revision="lineage-24.0" />
+  <project path="hardware/mediatek" name="LineageOS/android_hardware_mediatek" remote="gh-camellia" revision="lineage-24.0" />
+  <project path="hardware/xiaomi" name="LineageOS/android_hardware_xiaomi" remote="gh-camellia" revision="lineage-24.0" />
+
+  <!-- Patched Lineage interfaces fork (sysfs HBM + AdpfMtkBridge) -->
+  <remove-project name="LineageOS/android_hardware_lineage_interfaces" />
+  <project path="hardware/lineage/interfaces" name="android_hardware_lineage_interfaces" remote="sksalapur" revision="infinity-17" />
+</manifest>

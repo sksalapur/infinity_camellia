@@ -1,0 +1,55 @@
+From a6933cc532b1f417981bf81e1a9dd28cd264a584 Mon Sep 17 00:00:00 2001
+From: sksalapur <sksalapur@users.noreply.github.com>
+Date: Wed, 16 Dec 2026 11:24:09 +0530
+Subject: [PATCH 1/1] minui: guard null connector/crtc and free connectors in
+ DisableNonMainCrtcs
+
+---
+ minui/graphics_drm.cpp | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/minui/graphics_drm.cpp b/minui/graphics_drm.cpp
+index bc73211..f19a262 100644
+--- a/minui/graphics_drm.cpp
++++ b/minui/graphics_drm.cpp
+@@ -208,6 +208,10 @@ bool MinuiBackendDrm::HasMultipleConnectors() {
+ 
+ static drmModeCrtc* find_crtc_for_connector(int fd, drmModeRes* resources,
+                                             drmModeConnector* connector) {
++  if (!connector) {
++    return nullptr;
++  }
++
+   // Find the encoder. If we already have one, just use it.
+   drmModeEncoder* encoder;
+   if (connector->encoder_id) {
+@@ -238,6 +242,7 @@ static drmModeCrtc* find_crtc_for_connector(int fd, drmModeRes* resources,
+         drmModeFreeEncoder(encoder);
+         return drmModeGetCrtc(fd, crtc);
+       }
++      drmModeFreeEncoder(encoder);
+     }
+   }
+ 
+@@ -324,11 +329,15 @@ bool MinuiBackendDrm::FindAndSetMonitor(int fd, drmModeRes* resources) {
+ void MinuiBackendDrm::DisableNonMainCrtcs(int fd, drmModeRes* resources, drmModeCrtc* main_crtc) {
+   for (int i = 0; i < resources->count_connectors; i++) {
+     drmModeConnector* connector = drmModeGetConnector(fd, resources->connectors[i]);
++    if (!connector) continue;
+     drmModeCrtc* crtc = find_crtc_for_connector(fd, resources, connector);
+-    if (crtc->crtc_id != main_crtc->crtc_id) {
+-      DrmDisableCrtc(fd, crtc);
++    if (crtc) {
++      if (!main_crtc || crtc->crtc_id != main_crtc->crtc_id) {
++        DrmDisableCrtc(fd, crtc);
++      }
++      drmModeFreeCrtc(crtc);
+     }
+-    drmModeFreeCrtc(crtc);
++    drmModeFreeConnector(connector);
+   }
+ }
+ 
+-- 
+2.43.0
+
