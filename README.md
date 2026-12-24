@@ -2,12 +2,13 @@
 
 Manifest repository, build guide, platform patches, OTA hub, and device-specific change ledger for **Unofficial Project Infinity X 4.3** (Android 17 / `CP2A.260605.016`) on MediaTek MT6833 (`camellia` / `camellian` / `camelliap` / `camellianp`), built on top of [cristidclxvi](https://github.com/cristidclxvi)'s LineageOS 24.0 trees and [Project Infinity X](https://github.com/ProjectInfinity-X).
 
-**Release:** [v4.3-20261224-gapps](https://github.com/sksalapur/infinity_camellia/releases/tag/v4.3-20261224-gapps) · **Kernel Release:** [flux-6.6-v1.2](https://github.com/sksalapur/kernel_xiaomi_mt6833/releases/tag/flux-6.6-v1.2)  
-**Build:** `Project_Infinity-X-4.3-camellia-24.12.2026-GAPPS-UNOFFICIAL`  
+**Releases:** [GApps `v4.3-20261224-gapps`](https://github.com/sksalapur/infinity_camellia/releases/tag/v4.3-20261224-gapps) · [Vanilla `v4.3-20261224-vanilla`](https://github.com/sksalapur/infinity_camellia/releases/tag/v4.3-20261224-vanilla) · **Kernel Release:** [flux-6.6-v1.2](https://github.com/sksalapur/kernel_xiaomi_mt6833/releases/tag/flux-6.6-v1.2)  
+**Builds:** `Project_Infinity-X-4.3-camellia-24.12.2026-GAPPS-UNOFFICIAL` · `Project_Infinity-X-4.3-camellia-24.12.2026-VANILLA-UNOFFICIAL`  
 **Build date:** 24 December 2026 · **Build ID:** `CP2A.260605.016`  
 **Kernel:** **`FLUX v1.2` `6.6.30-Flux-v1.2-g0dabf60efb58`** *(optional root zip: `6.6.30-Flux-KSU-v1.2-g0dabf60efb58-dirty`)*
 
 [![Download GApps ROM on SourceForge](https://img.shields.io/badge/Download_GApps_ROM-SourceForge_2.15_GB-FF6600?style=for-the-badge&logo=sourceforge&logoColor=white)](https://sourceforge.net/projects/camellia-custom-roms/files/InfinityX/GApps/Project_Infinity-X-4.3-camellia-24.12.2026-GAPPS-UNOFFICIAL.zip/download)
+[![Download Vanilla ROM on SourceForge](https://img.shields.io/badge/Download_Vanilla_ROM-SourceForge_1.34_GiB-FF6600?style=for-the-badge&logo=sourceforge&logoColor=white)](https://sourceforge.net/projects/camellia-custom-roms/files/InfinityX/Vanilla/Project_Infinity-X-4.3-camellia-24.12.2026-VANILLA-UNOFFICIAL.zip/download)
 
 > [!NOTE]
 > **Initial `v4.3` GApps (`FLUX v1.2`) Release Highlights:** Built-in **OTA updates** (**Settings → System → Updates**, separate `gapps/` and `vanilla/` feeds), **fixed SD card initialization & Android `vold` mounting** (`cd-gpios = GPIO_ACTIVE_HIGH`, `sdcard-hlact = <0>`, `/devices/platform/11240000.mmc*`), **excluded fingerprint navigation keys** (`uinput-fpc`/`uinput-goodix`, fixes Power + Vol Down screenshots), **Bluetooth A2DP AAC VBR support**, **5 GHz DFS channel 100 refresh patch**, **dead WAP APN proxy removal** (`10.1.89.130:8000`), smoother **`0.5x` animations** by default, **fixed `0–255` auto-brightness curve**, **native Charging Control UI** (`LineageSDKOverlayCamellia`), fixed About Phone device props (`ro.infinity.{codename,soc,camera,fingerprint}`), and clean SELinux (`Enforcing`, `0` crashes).
@@ -71,8 +72,8 @@ Only `M2103K19I` has been tested on Project Infinity X 4.3.
 
 ### Hardware notes and known issues
 - NFC hardware is absent on `camellia` (China/India) and `camelliap` (India); this is expected, not a ROM bug. Global `camellian` and `camellianp` have NFC hardware, but global NFC is untested on Android 17.
-- GApps zip size is `2,153,704,457` bytes (`5.93 MiB` over GitHub Releases' `2 GiB` per-asset cap), so full ROM zips are hosted on **SourceForge** ([`InfinityX/GApps/`](https://sourceforge.net/projects/camellia-custom-roms/files/InfinityX/GApps/) and [`InfinityX/Vanilla/`](https://sourceforge.net/projects/camellia-custom-roms/files/InfinityX/Vanilla/)). Companion images (`boot.img`, `dtbo.img`, `vbmeta*.img`), `FLUX v1.2` AnyKernel3 zips, and checksums are attached directly to the GitHub Release.
-- Vanilla (`WITH_GAPPS=false`) build will be published to SourceForge `InfinityX/Vanilla/` and `ota/vanilla/camellia.json`.
+- GApps zip size is `2,153,704,457` bytes (`5.93 MiB` over GitHub Releases' `2 GiB` per-asset cap), so full ROM zips are hosted on **SourceForge** ([`InfinityX/GApps/`](https://sourceforge.net/projects/camellia-custom-roms/files/InfinityX/GApps/) and [`InfinityX/Vanilla/`](https://sourceforge.net/projects/camellia-custom-roms/files/InfinityX/Vanilla/)). Companion images (`boot.img`, `dtbo.img`, `vbmeta*.img`), `FLUX v1.2` AnyKernel3 zips, and checksums are attached directly to each GitHub Release.
+- Vanilla zip size is `1,442,407,701` bytes (`1.34 GiB`), hosted on SourceForge `InfinityX/Vanilla/` with its own isolated `ota/vanilla/camellia.json` feed (`UpdaterOverlayCamelliaVanilla.apk` only — zero GApps).
 - FM Radio is untested on Project Infinity X 4.3.
 - 5G NR SA attach and camera/IR end-to-end user spot checks on Infinity X 4.3 are pending SIM insertion (hardware services & HALs verified registered cleanly).
 - DT2W immediately after DT2S may not register; wait approximately 0.6 seconds after the screen turns off.
@@ -188,7 +189,7 @@ In Infinity X Recovery:
 
 **OTA updates are wired into `com.infinity.updater`** (**Settings → System → Updates**):
 - **GApps feed:** [`ota/gapps/camellia.json`](https://raw.githubusercontent.com/sksalapur/infinity_camellia/infinity-17/ota/gapps/camellia.json) *(live — points to SourceForge `InfinityX/GApps/`)*
-- **Vanilla feed:** [`ota/vanilla/camellia.json`](https://raw.githubusercontent.com/sksalapur/infinity_camellia/infinity-17/ota/vanilla/camellia.json) *(published once Vanilla `WITH_GAPPS=false` finishes uploading)*
+- **Vanilla feed:** [`ota/vanilla/camellia.json`](https://raw.githubusercontent.com/sksalapur/infinity_camellia/infinity-17/ota/vanilla/camellia.json) *(live — points to SourceForge `InfinityX/Vanilla/`)*
 - **Changelog:** [`ota/changelog/camellia.txt`](https://raw.githubusercontent.com/sksalapur/infinity_camellia/infinity-17/ota/changelog/camellia.txt)
 
 *(Note: OTAs replace `boot.img` with unrooted `FLUX-base`, so `FLUX-KSU` / Magisk / APatch users should re-flash their root zip/boot image after updating.)*
@@ -211,7 +212,7 @@ In Infinity X Recovery:
 - **[tiann & KernelSU contributors](https://github.com/tiann/KernelSU)** — Official upstream KernelSU (`v3.3.2`) powering the optional `FLUX-KSU` zip.
 - **[osm0sis](https://github.com/osm0sis)** — [AnyKernel3](https://github.com/osm0sis/AnyKernel3) installer framework.
 - **[cristidclxvi](https://github.com/cristidclxvi)** — LineageOS 23.2 & 24.0 base device tree, 4.14.357-openela kernel + Linux 5.10 BPF backport, MT6833 connectivity kernel modules, MediaTek IMS fork, platform patches, hardware notes, and upstream fixes (`excluded-input-devices.xml` for Power + Vol Down screenshots, Bluetooth A2DP AAC VBR support, and dead WAP APN proxy removal).
-- **[Wmakes](https://github.com/Wmakes)** — `external/wpa_supplicant_8` stale channel-list refresh patch (5 GHz DFS channel 100 fix).
+- **[Wmakes](https://github.com/Wmakes)** — `external/wpa_supplicant_8` stale channel-list refresh patch (5 GHz DFS channel 100 fix) and Linux 6.6 SD card compatibility report ([`SantiPT007/kernel_xiaomi_mt6833#1`](https://github.com/SantiPT007/kernel_xiaomi_mt6833/issues/1)).
 - **[dm700-devs](https://github.com/dm700-devs/device_xiaomi_camellia)** — `rio004`, `bengris32`, `Zinadin Zidan`, `SahilSonar`, `Matsvei Niaverau`, `Jerry Zhang`, `Arne Coucheron`, and `Arian`.
 - **[fieldmar](https://github.com/fieldmar)** — VoLTE IMS fix, `gold` Wi-Fi/BT firmware, Codec2 fence-leak patch, and Wi-Fi repeater hotspot.
 - **[Clément Songis](https://github.com/clement-songis)** — Charging control, fast charge, zram writeback/lmkd tuning, A2DP reconnect fix, and `camellian` NFC testing.
