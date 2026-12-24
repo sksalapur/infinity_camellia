@@ -208,10 +208,12 @@ In Infinity X Recovery:
 - **[_aLpHa](https://github.com/aLpHa-Git-69/kernel_xiaomi_mt6833_66)** — USB OTG deferral, `mt6360_pmu_chg` OTG boost, `AW87559` preset loader, and BPF fixes in `r2.0`.
 - **[tiann & KernelSU contributors](https://github.com/tiann/KernelSU)** — Official upstream KernelSU (`v3.3.2`) powering the optional `FLUX-KSU` zip.
 - **[osm0sis](https://github.com/osm0sis)** — [AnyKernel3](https://github.com/osm0sis/AnyKernel3) installer framework.
-- **[cristidclxvi](https://github.com/cristidclxvi)** — LineageOS 23.2 & 24.0 base device tree, 4.14.357-openela kernel + Linux 5.10 BPF backport, MT6833 connectivity kernel modules, MediaTek IMS fork, platform patches, and hardware notes.
+- **[cristidclxvi](https://github.com/cristidclxvi)** — LineageOS 23.2 & 24.0 base device tree, 4.14.357-openela kernel + Linux 5.10 BPF backport, MT6833 connectivity kernel modules, MediaTek IMS fork, platform patches, hardware notes, and upstream fixes (`excluded-input-devices.xml` for Power + Vol Down screenshots, Bluetooth A2DP AAC VBR support, and dead WAP APN proxy removal).
+- **[Wmakes](https://github.com/Wmakes)** — `external/wpa_supplicant_8` stale channel-list refresh patch (5 GHz DFS channel 100 fix).
 - **[dm700-devs](https://github.com/dm700-devs/device_xiaomi_camellia)** — `rio004`, `bengris32`, `Zinadin Zidan`, `SahilSonar`, `Matsvei Niaverau`, `Jerry Zhang`, `Arne Coucheron`, and `Arian`.
 - **[fieldmar](https://github.com/fieldmar)** — VoLTE IMS fix, `gold` Wi-Fi/BT firmware, Codec2 fence-leak patch, and Wi-Fi repeater hotspot.
 - **[Clément Songis](https://github.com/clement-songis)** — Charging control, fast charge, zram writeback/lmkd tuning, A2DP reconnect fix, and `camellian` NFC testing.
+- **[PawelKowalsky](https://github.com/PawelKowalsky)** — Bug report leading to the Bluetooth A2DP AAC VBR fix.
 - **[Sushrut1101](https://github.com/Sushrut1101)** & **[kasowskipawel-hub](https://github.com/kasowskipawel-hub)** — Firmware selection & testing on POCO M3 Pro 5G.
 - **[Aryan Sinha (techyminati)](https://github.com/techyminati)** — `android_vendor_mediatek_ims` unified MTK IMS package.
 - **Xiaomi / MiCode (`camellian-t-oss`)** — Stock kernel sources, MIUI 14 `V14.0.6.0` blobs, `MiRemote`, and `MiuiCamera`.
