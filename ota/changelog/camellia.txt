@@ -1,13 +1,18 @@
-Project Infinity X 4.3 (24.12.2026) — camellia (FLUX 6.6 v1.1)
+Project Infinity X 4.3 (24.12.2026) — camellia (FLUX 6.6 v1.2)
 ===============================================================
 - Initial Unofficial Project Infinity X 4.3 (Android 17, CP2A.260605.016) GApps release
+- Ships FLUX 6.6 v1.2 kernel (6.6.30-Flux-v1.2-g0dabf60efb58, non-KSU default; optional AnyKernel3 KSU zip)
+- Fixed SD card initialization (active-high cd-gpios + sdcard-hlact=0) and Android vold fstab (11240000.mmc*)
+- Excluded fingerprint navigation keys (uinput-fpc, uinput-goodix) fixing Power + Vol Down screenshots
+- Enabled Bluetooth A2DP AAC VBR support (persist.bluetooth.a2dp_aac.vbr_supported=true)
+- Applied wpa_supplicant stale channel-list refresh patch (5 GHz DFS channel 100 fix)
+- Dropped dead WAP APN proxy (10.1.89.130:8000, default,supl)
 - Built-in OTA update support (Settings -> System -> Updates) via separate gapps/ and vanilla/ feeds
 - Defaulted all three animation scales (window, transition, animator) to 0.5x once on first boot
 - Fixed About Phone device properties (ro.infinity.codename, ro.infinity.soc, ro.infinity.camera, ro.infinity.fingerprint)
 - Fixed auto-brightness curve scale (0-4095 -> 0-255 in FrameworksResOverlayCamellia)
 - Native Charging Control UI enabled via LineageSDKOverlayCamellia (charge_enabled bypass)
 - Silenced harmless hal_fingerprint_default probe denials (dontaudit) and labeled wakeup2 & input0/wakeup as sysfs_wakeup
-- Ships frozen FLUX 6.6 v1.1 kernel (6.6.30-Flux-v1.1-gfb59084c4438, non-KSU default; optional AnyKernel3 KSU zip)
 Core features included since initial release:
 - MIUI 14 Camera + Aperture, prebuilt MiRemote, 5G NR SA support (mtk_5g_sa AT+E5GOPT=7) + SIM hot-swap,
   and touchscreen support in AOSP / Infinity X recovery (NT36672C/D & FT8722 + minui DRM null-guard fix)
