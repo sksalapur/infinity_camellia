@@ -2,13 +2,14 @@
 
 Manifest repository, build guide, platform patches, OTA hub, and device-specific change ledger for **Unofficial Project Infinity X 4.3** (Android 17 / `CP2A.260605.016`) on MediaTek MT6833 (`camellia` / `camellian` / `camelliap` / `camellianp`), built on top of [cristidclxvi](https://github.com/cristidclxvi)'s LineageOS 24.0 trees and [Project Infinity X](https://github.com/ProjectInfinity-X).
 
-**Release:** [v4.3-20261224](https://github.com/sksalapur/infinity_camellia/releases/tag/v4.3-20261224) *(GApps & Vanilla)* · **Kernel Release:** [flux-6.6-v1.2](https://github.com/sksalapur/kernel_xiaomi_mt6833/releases/tag/flux-6.6-v1.2)  
+**Release:** [v4.3-20261224](https://github.com/sksalapur/infinity_camellia/releases/tag/v4.3-20261224) *(GApps & Vanilla)* · **Kernel Release:** [flux-6.6-v1.2](https://github.com/sksalapur/kernel_xiaomi_mt6833/releases/tag/flux-6.6-v1.2) · **Support:** [Telegram (`@camellia_builds_by_sks`)](https://t.me/camellia_builds_by_sks)  
 **Builds:** `Project_Infinity-X-4.3-camellia-24.12.2026-GAPPS-UNOFFICIAL` · `Project_Infinity-X-4.3-camellia-24.12.2026-VANILLA-UNOFFICIAL`  
 **Build date:** 24 December 2026 · **Build ID:** `CP2A.260605.016`  
 **Kernel:** **`FLUX v1.2` `6.6.30-Flux-v1.2-g0dabf60efb58`** *(optional root zip: `6.6.30-Flux-KSU-v1.2-g0dabf60efb58-dirty`)*
 
 [![Download GApps ROM on SourceForge](https://img.shields.io/badge/Download_GApps_ROM-SourceForge_2.15_GB-FF6600?style=for-the-badge&logo=sourceforge&logoColor=white)](https://sourceforge.net/projects/camellia-custom-roms/files/InfinityX/GApps/Project_Infinity-X-4.3-camellia-24.12.2026-GAPPS-UNOFFICIAL.zip/download)
 [![Download Vanilla ROM on SourceForge](https://img.shields.io/badge/Download_Vanilla_ROM-SourceForge_1.34_GiB-FF6600?style=for-the-badge&logo=sourceforge&logoColor=white)](https://sourceforge.net/projects/camellia-custom-roms/files/InfinityX/Vanilla/Project_Infinity-X-4.3-camellia-24.12.2026-VANILLA-UNOFFICIAL.zip/download)
+[![Telegram Support](https://img.shields.io/badge/Telegram_Support-Camellia_Lab-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/camellia_builds_by_sks)
 
 > [!NOTE]
 > **Initial `v4.3` GApps (`FLUX v1.2`) Release Highlights:** Built-in **OTA updates** (**Settings → System → Updates**, separate `gapps/` and `vanilla/` feeds), **fixed SD card initialization & Android `vold` mounting** (`cd-gpios = GPIO_ACTIVE_HIGH`, `sdcard-hlact = <0>`, `/devices/platform/11240000.mmc*`), **excluded fingerprint navigation keys** (`uinput-fpc`/`uinput-goodix`, fixes Power + Vol Down screenshots), **Bluetooth A2DP AAC VBR support**, **5 GHz DFS channel 100 refresh patch**, **dead WAP APN proxy removal** (`10.1.89.130:8000`), smoother **`0.5x` animations** by default, **fixed `0–255` auto-brightness curve**, **native Charging Control UI** (`LineageSDKOverlayCamellia`), fixed About Phone device props (`ro.infinity.{codename,soc,camera,fingerprint}`), and clean SELinux (`Enforcing`, `0` crashes).
