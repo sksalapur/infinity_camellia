@@ -2,7 +2,7 @@
 
 Manifest repository, build guide, platform patches, OTA hub, and device-specific change ledger for **Unofficial Project Infinity X 4.3** (Android 17 / `CP2A.260605.016`) on MediaTek MT6833 (`camellia` / `camellian` / `camelliap` / `camellianp`), built on top of [cristidclxvi](https://github.com/cristidclxvi)'s LineageOS 24.0 trees and [Project Infinity X](https://github.com/ProjectInfinity-X).
 
-**Releases:** [GApps `v4.3-20261224-gapps`](https://github.com/sksalapur/infinity_camellia/releases/tag/v4.3-20261224-gapps) · [Vanilla `v4.3-20261224-vanilla`](https://github.com/sksalapur/infinity_camellia/releases/tag/v4.3-20261224-vanilla) · **Kernel Release:** [flux-6.6-v1.2](https://github.com/sksalapur/kernel_xiaomi_mt6833/releases/tag/flux-6.6-v1.2)  
+**Release:** [v4.3-20261224](https://github.com/sksalapur/infinity_camellia/releases/tag/v4.3-20261224) *(GApps & Vanilla)* · **Kernel Release:** [flux-6.6-v1.2](https://github.com/sksalapur/kernel_xiaomi_mt6833/releases/tag/flux-6.6-v1.2)  
 **Builds:** `Project_Infinity-X-4.3-camellia-24.12.2026-GAPPS-UNOFFICIAL` · `Project_Infinity-X-4.3-camellia-24.12.2026-VANILLA-UNOFFICIAL`  
 **Build date:** 24 December 2026 · **Build ID:** `CP2A.260605.016`  
 **Kernel:** **`FLUX v1.2` `6.6.30-Flux-v1.2-g0dabf60efb58`** *(optional root zip: `6.6.30-Flux-KSU-v1.2-g0dabf60efb58-dirty`)*
@@ -158,14 +158,15 @@ Only `M2103K19I` has been tested on Project Infinity X 4.3.
 
 ## Flashing Project Infinity X 4.3 (Clean Flash Required from Other ROMs / MIUI)
 
-Required firmware: stock MIUI 14 Android 13 (`V14.0.x` / `V14.0.6.0`). This device uses recovery-as-boot (`boot.img` contains Infinity X recovery).
+Required firmware: stock MIUI 14 Android 13 (`V14.0.x` / `V14.0.6.0`). This device uses recovery-as-boot (`boot.img` contains Infinity X recovery). Use `gapps-*` or `vanilla-*` images matching your chosen variant:
 
 ```bash
-fastboot flash dtbo dtbo.img
-fastboot flash vbmeta vbmeta.img
-fastboot flash vbmeta_system vbmeta_system.img
-fastboot flash vbmeta_vendor vbmeta_vendor.img
-fastboot flash boot boot.img
+# Replace <variant> with gapps or vanilla
+fastboot flash dtbo <variant>-dtbo.img
+fastboot flash vbmeta <variant>-vbmeta.img
+fastboot flash vbmeta_system <variant>-vbmeta_system.img
+fastboot flash vbmeta_vendor <variant>-vbmeta_vendor.img
+fastboot flash boot <variant>-boot.img
 fastboot reboot recovery
 ```
 
